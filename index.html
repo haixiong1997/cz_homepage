@@ -305,6 +305,12 @@
       color: var(--text-muted);
     }
 
+    .tutorial-cover-logo {
+      width: 50%;
+      height: 50%;
+      object-fit: contain;
+    }
+
     .tutorial-cover-badge {
       position: absolute;
       top: var(--space-sm);
@@ -677,12 +683,7 @@
         <a href="#" class="tutorial-card" aria-label="Cherry Studio 入门教程：从安装到第一个自动化工作流">
           <div class="tutorial-cover cover--blue">
             <span class="tutorial-cover-badge">工作流</span>
-            <svg class="tutorial-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="3" y="3" width="18" height="18" rx="3"/>
-              <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
-              <circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/>
-              <path d="M8.5 15.5L12 12l3.5 3.5"/>
-            </svg>
+            <img class="tutorial-cover-logo" src="assets/cherry-logo.svg" alt="Cherry Studio">
           </div>
           <div class="tutorial-body">
             <h3 class="tutorial-title">Cherry Studio 完全入门：从安装到第一个自动化工作流</h3>
