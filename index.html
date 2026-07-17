@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI 工具教程 · 效率软件 · 工作流分享 — 让每个人都能用好 AI">
+  <title>AI 创作 — 让每个人都能用好 AI</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-hover: #f5f5f5;
+      --text: #0a0a0a;
+      --text-secondary: #525252;
+      --text-muted: #a3a3a3;
+      --accent: #0066e0;
+      --accent-soft: rgba(0, 102, 224, 0.06);
+      --border: #e5e5e5;
+      --border-soft: #f0f0f0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+      --space-4xl: 96px;
+      --max-width: 1120px;
+      --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* ===== Section Spacing ===== */
+    .section {
+      padding: var(--space-4xl) 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-heading {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: var(--space-lg);
+    }
+
+    @media (min-width: 768px) {
+      .section-heading {
+        font-size: 2rem;
+      }
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 250, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .nav.scrolled {
+      border-bottom-color: var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: var(--space-xl);
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: none;
+      padding: 6px 16px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: #0052b8;
+    }
+
+    .nav-cta:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-links { display: flex; }
+      .nav-cta { display: inline-block; }
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: var(--space-3xl) 0 var(--space-2xl);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: var(--space-4xl) 0 var(--space-3xl);
+      }
+    }
+
+    .hero-tagline {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+      max-width: 640px;
+    }
+
+    .hero-tagline mark {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: var(--space-lg);
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    @media (min-width: 768px) {
+      .hero-tagline {
+        font-size: 3.25rem;
+      }
+      .hero-sub {
+        font-size: 1.125rem;
+      }
+    }
+
+    /* ===== Stats ===== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-2xl);
+      border-top: 1px solid var(--border-soft);
+      max-width: 640px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: var(--space-xs);
+    }
+
+    @media (min-width: 768px) {
+      .stat-value {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* ===== Featured Tutorials ===== */
+    .tutorials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    @media (min-width: 640px) {
+      .tutorials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .tutorials-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tutorial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .tutorial-card:hover {
+      border-color: #ccc;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .tutorial-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tutorial-cover {
+      aspect-ratio: 16 / 9;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tutorial-cover-icon {
+      width: 48px;
+      height: 48px;
+      opacity: 0.25;
+      color: var(--text-muted);
+    }
+
+    .tutorial-cover-badge {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      padding: 3px 10px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      background: var(--text);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.02em;
+      opacity: 0.85;
+    }
+
+    .tutorial-body {
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
+
+    .tutorial-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: var(--space-xs);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tutorial-desc {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tutorial-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Categories ===== */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .category-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .category-chip:hover,
+    .category-chip:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .category-chip:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .category-chip--active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .category-chip--active:hover {
+      background: #0052b8;
+      color: #fff;
+    }
+
+    .category-count {
+      margin-left: var(--space-xs);
+      font-size: 0.6875rem;
+      opacity: 0.65;
+    }
+
+    /* ===== Projects ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    @media (min-width: 640px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .project-card:hover {
+      border-color: #ccc;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .project-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .project-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--text);
+      margin-bottom: var(--space-md);
+    }
+
+    .project-name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .project-desc {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .project-link-hint {
+      display: inline-block;
+      margin-top: var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* ===== About ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr 2fr;
+      }
+    }
+
+    .about-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .about-text {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ===== Social / Contact ===== */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @media (min-width: 480px) {
+      .social-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .social-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .social-card:hover,
+    .social-card:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .social-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .social-card svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--border-soft);
+      margin-top: var(--space-4xl);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer-text {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Divider ===== */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border-soft);
+      margin: 0;
+    }
+
+    /* ===== Reduced motion ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== Utility ===== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+
+    /* ===== Tutorial covers - subtle pattern variations ===== */
+    .cover--blue   { background: #e8f0fe; }
+    .cover--green  { background: #e6f4ea; }
+    .cover--amber  { background: #fef7e0; }
+    .cover--purple { background: #f3e8fd; }
+    .cover--rose   { background: #fce7f3; }
+    .cover--teal   { background: #e0f2f1; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="nav" id="nav" aria-label="主导航">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="回到首页">AI 创作</a>
+      <ul class="nav-links">
+        <li><a href="#tutorials">教程</a></li>
+        <li><a href="#categories">分类</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#about">关于</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">订阅频道</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section class="container hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="hero-tagline">
+        把 <mark>AI 工具</mark> 变成你的<br>日常生产力
+      </h1>
+      <p class="hero-sub">
+        专注 AI 工具实测教程、效率软件推荐与自动化工作流搭建。不追热点，只做能真正提升效率的深度内容。
+      </p>
+      <div class="stats">
+        <div>
+          <div class="stat-value">47+</div>
+          <div class="stat-label">深度教程</div>
+        </div>
+        <div>
+          <div class="stat-value">2.3M</div>
+          <div class="stat-label">累计播放</div>
+        </div>
+        <div>
+          <div class="stat-value">8.5万</div>
+          <div class="stat-label">全网粉丝</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Featured Tutorials ===== -->
+    <section class="container section" id="tutorials" aria-labelledby="tutorials-heading">
+      <span class="section-label">精选内容</span>
+      <h2 id="tutorials-heading" class="section-heading">推荐教程</h2>
+      <div class="tutorials-grid">
+
+        <!-- Tutorial 1 -->
+        <a href="#" class="tutorial-card" aria-label="Cherry Studio 入门教程：从安装到第一个自动化工作流">
+          <div class="tutorial-cover cover--blue">
+            <span class="tutorial-cover-badge">工作流</span>
+            <svg class="tutorial-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+              <circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/>
+              <path d="M8.5 15.5L12 12l3.5 3.5"/>
+            </svg>
+          </div>
+          <div class="tutorial-body">
+            <h3 class="tutorial-title">Cherry Studio 完全入门：从安装到第一个自动化工作流</h3>
+            <p class="tutorial-desc">手把手带你配置 MCP 工具链，搭建专属 AI 助手，半小时上手。</p>
+            <div class="tutorial-meta">
+              <span>AI 工具</span>
+              <span>24 分钟</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tutorial 2 -->
+        <a href="#" class="tutorial-card" aria-label="2026 年最佳免费 AI 工具清单">
+          <div class="tutorial-cover cover--green">
+            <span class="tutorial-cover-badge">测评</span>
+            <svg class="tutorial-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6.4-4.8-6.4 4.8 2.4-7.2-6-4.8h7.6z"/>
+            </svg>
+          </div>
+          <div class="tutorial-body">
+            <h3 class="tutorial-title">2026 年必备：10 款免费 AI 工具让你的效率翻倍</h3>
+            <p class="tutorial-desc">实测筛选真正好用的免费 AI 工具，覆盖写作、图像、办公三大场景。</p>
+            <div class="tutorial-meta">
+              <span>效率软件</span>
+              <span>18 分钟</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tutorial 3 -->
+        <a href="#" class="tutorial-card" aria-label="用 Notion + AI 搭建第二大脑系统">
+          <div class="tutorial-cover cover--amber">
+            <span class="tutorial-cover-badge">热门</span>
+            <svg class="tutorial-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <path d="M7 8h10M7 12h10M7 16h6"/>
+            </svg>
+          </div>
+          <div class="tutorial-body">
+            <h3 class="tutorial-title">Notion + AI 搭建知识管理系统：我的第二大脑工作流</h3>
+            <p class="tutorial-desc">三年迭代沉淀的 Notion 知识库架构，配合 AI 总结实现高效信息管理。</p>
+            <div class="tutorial-meta">
+              <span>工作流</span>
+              <span>32 分钟</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tutorial 4 -->
+        <a href="#" class="tutorial-card" aria-label="Claude Code 进阶技巧">
+          <div class="tutorial-cover cover--purple">
+            <span class="tutorial-cover-badge">进阶</span>
+            <svg class="tutorial-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="tutorial-body">
+            <h3 class="tutorial-title">Claude Code 实战：用 AI 编程 10 倍提升开发效率</h3>
+            <p class="tutorial-desc">深入讲解 CLAUDE.md、MCP 工具和自定义技能的高阶用法。</p>
+            <div class="tutorial-meta">
+              <span>AI 工具</span>
+              <span>28 分钟</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tutorial 5 -->
+        <a href="#" class="tutorial-card" aria-label="自动化内容创作流水线搭建">
+          <div class="tutorial-cover cover--rose">
+            <span class="tutorial-cover-badge">工作流</span>
+            <svg class="tutorial-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            </svg>
+          </div>
+          <div class="tutorial-body">
+            <h3 class="tutorial-title">自媒体创作全流程自动化：从选题到发布的 AI 流水线</h3>
+            <p class="tutorial-desc">利用 Make + ChatGPT + Cherry Studio 搭建内容生产自动化管道。</p>
+            <div class="tutorial-meta">
+              <span>工作流</span>
+              <span>36 分钟</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tutorial 6 -->
+        <a href="#" class="tutorial-card" aria-label="Cursor/Windsurf AI 编辑器对比">
+          <div class="tutorial-cover cover--teal">
+            <span class="tutorial-cover-badge">对比</span>
+            <svg class="tutorial-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 20V10M18 20V4M6 20v-4"/>
+            </svg>
+          </div>
+          <div class="tutorial-body">
+            <h3 class="tutorial-title">Cursor vs Windsurf vs Cherry Studio：哪款 AI 编辑器适合你？</h3>
+            <p class="tutorial-desc">三款主流 AI IDE 的深度横向对比，帮你找到最适合自己的编码助手。</p>
+            <div class="tutorial-meta">
+              <span>效率软件</span>
+              <span>22 分钟</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== Category Navigation ===== -->
+    <section class="container section" id="categories" aria-labelledby="categories-heading">
+      <span class="section-label">按主题浏览</span>
+      <h2 id="categories-heading" class="section-heading">教程分类</h2>
+      <div class="categories">
+        <a href="#" class="category-chip category-chip--active">
+          全部<span class="category-count">47</span>
+        </a>
+        <a href="#" class="category-chip">
+          AI 工具<span class="category-count">18</span>
+        </a>
+        <a href="#" class="category-chip">
+          效率软件<span class="category-count">12</span>
+        </a>
+        <a href="#" class="category-chip">
+          工作流<span class="category-count">9</span>
+        </a>
+        <a href="#" class="category-chip">
+          入门指南<span class="category-count">5</span>
+        </a>
+        <a href="#" class="category-chip">
+          进阶技巧<span class="category-count">3</span>
+        </a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== Projects ===== -->
+    <section class="container section" id="projects" aria-labelledby="projects-heading">
+      <span class="section-label">开源 & 项目</span>
+      <h2 id="projects-heading" class="section-heading">我的项目</h2>
+      <div class="projects-grid">
+
+        <a href="#" class="project-card">
+          <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+          </svg>
+          <h3 class="project-name">awesome-ai-tools</h3>
+          <p class="project-desc">持续更新的 AI 工具精选清单，包含实测评价、定价对比和使用场景推荐。</p>
+          <span class="project-link-hint">GitHub →</span>
+        </a>
+
+        <a href="#" class="project-card">
+          <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+          <h3 class="project-name">workflow-templates</h3>
+          <p class="project-desc">即拿即用的 AI 自动化工作流模板库，覆盖内容创作、数据分析、日常办公场景。</p>
+          <span class="project-link-hint">GitHub →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== About ===== -->
+    <section class="container section" id="about" aria-labelledby="about-heading">
+      <span class="section-label">关于</span>
+      <h2 id="about-heading" class="section-heading">关于我</h2>
+      <div class="about-grid">
+        <div class="about-avatar" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="about-text">
+            我是一名 <strong>AI 工具深度使用者</strong>，同时也是内容创作者。过去两年，我测试了超过 200 款 AI 产品和效率工具，并将最有价值的经验沉淀为教程和模板。
+          </p>
+          <p class="about-text" style="margin-top: var(--space-md);">
+            我的创作信条是：<strong>只推荐自己真正在用的工具</strong>，只讲实操落地的方案。不制造焦虑，不追无意义的热点。
+          </p>
+          <p class="about-text" style="margin-top: var(--space-md);">
+            目前在 YouTube / B站 / 小红书同步更新，每周至少一期深度教程。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== Social + Contact ===== -->
+    <section class="container section" id="contact" aria-labelledby="contact-heading">
+      <span class="section-label">找到我</span>
+      <h2 id="contact-heading" class="section-heading">全平台账号 & 联系方式</h2>
+      <div class="social-grid">
+
+        <a href="#" class="social-card" aria-label="YouTube 频道">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 00.5 6.19 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.81 3.02 3.02 0 002.12 2.14c1.87.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.81zm-13.87 9.38V8.43l6.27 3.57-6.27 3.57z"/></svg>
+          YouTube
+        </a>
+
+        <a href="#" class="social-card" aria-label="B站主页">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.81 4.05s-1.43-.17-2.86-.27C13.53 3.68 11.73 3.62 10 3.62c-1.73 0-3.53.06-4.95.16-1.43.1-2.86.27-2.86.27a3.06 3.06 0 00-2.82 2.66C-.23 8.5-.08 10.72.06 12c-.14 1.28-.28 3.5.63 5.29a3.06 3.06 0 002.82 2.66s1.43.17 2.86.27c1.42.1 3.22.16 4.95.16 1.73 0 3.53-.06 4.95-.16 1.43-.1 2.86-.27 2.86-.27a3.06 3.06 0 002.82-2.66c.3-1.78.45-4.01.3-5.29.14-1.28.28-3.5-.63-5.29a3.06 3.06 0 00-2.82-2.66zM9.35 9.54l3.62 2.46-3.62 2.46V9.54z"/></svg>
+          哔哩哔哩
+        </a>
+
+        <a href="#" class="social-card" aria-label="小红书主页">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 7h10M7 12h10M7 17h6" stroke="#fff" stroke-width="1.5" fill="none"/></svg>
+          小红书
+        </a>
+
+        <a href="#" class="social-card" aria-label="微信公众号">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8.5 9a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM7.5 12h2v5h-2zM12.5 9a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM11.5 12h2v5h-2z" fill="#fff"/></svg>
+          公众号
+        </a>
+
+        <a href="#" class="social-card" aria-label="Twitter/X 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter
+        </a>
+
+        <a href="mailto:hello@example.com" class="social-card" aria-label="发送邮件">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+          邮件
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-text">© 2026 AI 创作 · 保持好奇心，用好工具</span>
+      <span class="footer-text">持续更新中，每周一期深度教程</span>
+    </div>
+  </footer>
+
+  <!-- ===== Nav scroll detection ===== -->
+  <script>
+    const nav = document.getElementById('nav');
+    const SCROLL_THRESHOLD = 10;
+
+    function updateNav() {
+      if (window.scrollY > SCROLL_THRESHOLD) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateNav();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Initial check
+    updateNav();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
